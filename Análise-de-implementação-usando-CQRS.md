@@ -20,3 +20,4 @@ Uma das abordagens mais interessantes, levando em consideração a construção 
 2. Fowler Martin. “CQRS”, on July 14, 2011. Site:https://martinfowler.com/bliki/CQRS.html
 3. Yifan Zhong, Wei Li, and Jing Wang. 2019. Using Event Sourcing and CQRS to Build a High Performance Point Trading System. In Proceedings of the 2019 5th International Conference on E-Business and Applications (ICEBA 2019). Association for Computing Machinery, New York, NY, USA, 16–19. DOI:https://doi.org/10.1145/3317614.3317632
 4. M. Overeem, M. Spoor and S. Jansen, "The dark side of event sourcing: Managing data conversion," 2017 IEEE 24th International Conference on Software Analysis, Evolution and Reengineering (SANER), Klagenfurt, 2017, pp. 193-204, doi: 10.1109/SANER.2017.7884621.
+5. Cukier Daniel. "DDD - Introdução a Domain Driven Design", on July 16, 2010. Site:http://www.agileandart.com/2010/07/16/ddd-introducao-a-domain-driven-design/
