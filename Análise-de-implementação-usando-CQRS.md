@@ -14,6 +14,18 @@ Implementações seguindo esse modelo do CQRS nos permite pensar que dois modelo
 
 Uma das abordagens mais interessantes, levando em consideração a construção do modelo, é a utilização do CQRS dentro de um projeto elaborado com base no padrão DDD, Domain Driven Design. No padrão DDD, pode-se abordar os problemas de implementação em mais alto nível, permitindo isolar a implementação do CQRS exclusivamente nos repositórios enquanto os serviços continuam a funcionar, baseando os testes na consistência eventual do próprio modelo. Além do mais, tal padrão está fortemente relacionado a metodologias ágeis, com integrações contínuas e um alto nível de implementação. Portanto, discutir sobre CQRS não é interessante apenas pelos conceitos que ele define, mas pelas possibilidades que ele abre de abordar um mesmo problema por perspectivas diferentes.
 
+# Trabalhando em um caso prático
+
+Um caso comum de implementação do CQRS seria em sistemas de vendas online. Tais sistemas possuem um conceito simples de venda de produtos com as mais diversas variações na base de dados, cada uma para abordar um problema específico da regra de negócio do projeto. Entretanto, em essências, esses sistemas possuem um grande tráfego de dados, registrando constantes transações e muitas vezes em cima de um mesmo produto, o que exige alta disponibilidade e fidelidade dos dados. Por isso, trabalhar nesse caso pode nos ser familiar e acabar facilitando na elucidação dos conceitos do padrão CQRS.
+
+Trazendo para um caso ainda mais simples, vamos trabalhar com um sistema de pontos virtuais. Cada usuário do sistema possui seus próprios pontos, que podem ser usados em compras no formato de dinheiro virtual ou transferidos entre usuários. Se um usuário for transferir seus pontos para outro usuário, o procedimento será o seguinte:
+
+1. Usuário A lê pontos do usuário B.
+2. Novo número de pontos do usuário A = A - pontos_transferidos.
+3. Novo número de pontos do usuário B = B + pontos_transferidos.
+
+Agora imagine que durante o processo de transferência de pontos do usuário A para o usuário B o usuário B também inicie uma transferência para o usuário A. Nessa situação, durante o processo de leitura dos pontos do usuário A na transferência de B para A, receberíamos o valor de A antes de descontar os pontos que ele vai transferir para o usuário B. No processo de transferência de pontos de A para B, o mesmo problema aconteceria. Assim, entramos em um caso de inconsistência dos dados, que poderia acontecer também, por exemplo, durante a compra de um mesmo produto por dois usuários diferentes e ao mesmo tempo.
+
 # Referências:
 
 1. Young Greg. “CQRS, Task Based UIs, Event Sourcing agh!”, on February 16, 2010. Site:http://codebetter.com/gregyoung/2010/02/16/cqrs-task-based-uis-event-sourcing-agh/
