@@ -26,7 +26,7 @@ Trazendo para um caso ainda mais simples, vamos trabalhar com um sistema de pont
 
 Agora imagine que durante o processo de transferência de pontos do usuário A para o usuário B o usuário B também inicie uma transferência para o usuário A. Nessa situação, durante o processo de leitura dos pontos do usuário A na transferência de B para A, receberíamos o valor de A antes de descontar os pontos que ele vai transferir para o usuário B. No processo de transferência de pontos de A para B, o mesmo problema aconteceria. Assim, entramos em um caso de inconsistência dos dados, que poderia acontecer também, por exemplo, durante a compra de um mesmo produto por dois usuários diferentes e ao mesmo tempo, que será nosso principal ponto abordado.
 
-## Estrutura de implementação
+## Estrutura dos dados
 
 Nosso principal modelo de dados será a venda. Quando um usuário desejar um produto, ele iniciará um processo de venda. Primeiro o usuário deverá informar se deseja utilizar seus pontos e, se desejado, quantos pontos deseja usar. Depois, se necessário o pagamento, uma transação efetuada por um sistema de terceiros será efetuada. Com o correto pagamento, a compra é finalizada. Agora, se o pagamento não for efetuado na hora, a venda inicia um processo de cancelamento. O processo de cancelamento primeiro verifica se há pontos a serem extornados ao usuário e, se houverem, extorna tais pontos. Logo em seguida verifica-se se há um pagamento a ser extornado e, novamente, extorna se assim se mostrar necessário. Então, finalmente, a venda é registrada como cancelada. Tal processo de cancelamento também pode ser solicitado pelo próprio usuário, quando desejado.
 
