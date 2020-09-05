@@ -16,7 +16,7 @@ Uma das abordagens mais interessantes, levando em consideração a construção 
 
 # Trabalhando em um caso prático
 
-Um caso comum de implementação do CQRS seria em sistemas de vendas online. Tais sistemas possuem um conceito simples de venda de produtos com as mais diversas variações na base de dados, cada uma para abordar um problema específico da regra de negócio do projeto. Entretanto, em essências, esses sistemas possuem um grande tráfego de dados, registrando constantes transações e muitas vezes em cima de um mesmo produto, o que exige alta disponibilidade e fidelidade dos dados. Por isso, trabalhar nesse caso pode nos ser familiar e acabar facilitando na elucidação dos conceitos do padrão CQRS.
+Um caso comum de implementação do CQRS seria em sistemas de vendas online. Tais sistemas possuem um conceito simples de venda de produtos com as mais diversas variações na base de dados, cada uma para abordar um problema específico da regra de negócio do projeto. Entretanto, em essência, esses sistemas possuem um grande tráfego de dados, registrando constantes transações e muitas vezes em cima de um mesmo produto, o que exige alta disponibilidade e fidelidade dos dados. Por isso, trabalhar nesse caso pode nos ser familiar e acabar facilitando na elucidação dos conceitos do padrão CQRS.
 
 Trazendo para um caso ainda mais simples, vamos trabalhar com um sistema de pontos virtuais. Cada usuário do sistema possui seus próprios pontos, que podem ser usados em compras no formato de dinheiro virtual ou transferidos entre usuários. Se um usuário for transferir seus pontos para outro usuário, o procedimento será o seguinte:
 
@@ -28,7 +28,7 @@ Agora imagine que durante o processo de transferência de pontos do usuário A p
 
 ## Estrutura dos dados
 
-Nosso principal modelo de dados será a venda. Quando um usuário desejar um produto, ele iniciará um processo de venda. Primeiro o usuário deverá informar se deseja utilizar seus pontos e, se desejado, quantos pontos deseja usar. Depois, se necessário o pagamento, uma transação efetuada por um sistema de terceiros será efetuada. Com o correto pagamento, a compra é finalizada. Agora, se o pagamento não for efetuado na hora, a venda inicia um processo de cancelamento. O processo de cancelamento primeiro verifica se há pontos a serem estornados ao usuário e, se houverem, estorna tais pontos. Logo em seguida verifica-se se há um pagamento a ser estornado e, novamente, estorna se assim se mostrar necessário. Então, finalmente, a venda é registrada como cancelada. Tal processo de cancelamento também pode ser solicitado pelo próprio usuário, quando desejado.
+Nosso principal modelo de dados será a venda. Quando um usuário desejar um produto, ele iniciará um processo de venda. Primeiro o usuário deverá informar se deseja utilizar seus pontos e, se desejado, quantos pontos deseja usar. Depois, se necessário o pagamento, uma transação efetuada por um sistema de terceiros ocorrerá. Com o correto pagamento, a compra é finalizada. Agora, se o pagamento não for efetuado na hora, a venda inicia um processo de cancelamento. O processo de cancelamento primeiro verifica se há pontos a serem estornados ao usuário e, se houverem, estorna tais pontos. Logo em seguida verifica-se se há um pagamento a ser estornado e, novamente, estorna se assim se mostrar necessário. Então, finalmente, a venda é registrada como cancelada. Tal processo de cancelamento também pode ser solicitado pelo próprio usuário, quando desejado.
 
 # Referências:
 
