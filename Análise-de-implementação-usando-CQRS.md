@@ -40,7 +40,7 @@ A situação do pagamento controla as operações disponíveis pelo mesmo e, por
 
 Agora o pagamento será responsável por confirmar ou não a venda, possuindo uma data de ocorrência e o usuário pagante. Nesse momento voltaremos a discussão quanto ao uso de modelos únicos no CQRS. Um pagamento pode ser efetuado usando pontos do usuário ou um gateway de terceiro. Entretanto, não importa qual o método, o modelo continua sendo de um pagamento, e a venda não se importa como ela ocorreu, e realmente não deve mesmo se importar. Para que isso ocorra, o modelo do pagamento deve conter a operação de pagamento, que será requisitada no processo da venda, que informe se o pagamento foi efetuado ou não, apenas.
 
-## Operações e sua estrutura
+## Elaboração do escopo
 
 Quando elaboramos um núcleo de sistema baseado no modelo dos dados, geralmente o fazemos pensando em operar os modelos, quase sempre transcrições fidedíguinas do banco de dados. Isso significa que ao solicitar uma compra, por exemplo, pensamos em pegar um usuário e registrar uma venda que possui todos os dados referentes a ela, como o estado em que se encontra, o valor, o método, usuário responsável e tudo mais que for desejado. Quando terminamos de informar tudo, jogamos no banco de dados. Se quisermos alguma informação, solicitamos a mesma tabela ao banco, buscando pelo identificador. Também quando desejamos atualizar alguma informação, atualizamos o banco de dados.
 
